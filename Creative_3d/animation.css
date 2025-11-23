@@ -1,0 +1,57 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background: radial-gradient(circle at center, #000 60%, #020202 100%);
+  overflow: hidden;
+}
+
+.container {
+  position: absolute;
+  top: 20%;
+  height: 90%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1000px;
+}
+
+.circle {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: transparent;
+  width: calc((var(--i) + 1) * 2.5vmin);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-image: linear-gradient(45deg, #0f0, #0ff, #f0f, #ff0) 1;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(70deg) translateZ(50px);
+  animation: animate 4s ease-in-out calc(var(--i) * 0.12s) infinite;
+  box-shadow: 0 0 25px rgba(0, 255, 150, 0.8),
+    inset 0 0 25px rgba(0, 255, 150, 0.6);
+}
+
+@keyframes animate {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) rotateX(70deg) translateZ(50px)
+      translateY(0) rotateZ(0deg);
+    filter: hue-rotate(0);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) rotateX(70deg) translateZ(50px)
+      translateY(-45vmin) rotateZ(180deg);
+    filter: hue-rotate(360deg);
+  }
+}
